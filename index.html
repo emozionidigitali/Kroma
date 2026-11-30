@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kroma | Selezioni & Occasioni</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-hover: #1f232c;
+      --gold: #d4af37;
+      --gold-light: #f3d46b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --orange: #f59e0b;
+      --border: rgba(212, 175, 55, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, rgba(212,175,55,0.12) 0%, rgba(15,17,21,0.98) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 16px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .tagline { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    /* Controlli & Ricerca */
+    .controls { max-width: 1100px; margin: 20px auto 0; padding: 0 16px; }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      width: 100%;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    .search-input { flex: 1; min-width: 220px; }
+    .sort-select { width: auto; min-width: 170px; cursor: pointer; }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--gold);
+      color: #0f1115;
+      border-color: var(--gold);
+    }
+
+    /* Griglia Prodotti */
+    .grid {
+      max-width: 1100px;
+      margin: 22px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #12141a;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.04); }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-disp { background: rgba(34, 197, 94, 0.9); color: #fff; }
+    .badge-offerta { background: linear-gradient(90deg, var(--gold), var(--orange)); color: #000; }
+    .badge-venduto { background: rgba(239, 68, 68, 0.92); color: #fff; }
+
+    .cat-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 17, 21, 0.85);
+      color: var(--gold-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .card-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; flex: 1; white-space: pre-line; }
+
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+    .price { font-size: 1.35rem; font-weight: 800; color: var(--gold-light); }
+    .old-price { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; }
+
+    .btn-row { display: flex; gap: 8px; }
+    .btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-wa { background: #25D366; color: #072412; }
+    .btn-wa:hover { background: #20bd5a; }
+    .btn-disabled { background: #2a2e39; color: #64748b; pointer-events: none; }
+    .btn-share { background: #252a34; color: var(--text); flex: 0 0 42px; border: 1px solid var(--border); }
+    .btn-share:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Admin Controls su Card */
+    .admin-card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 7px; border: none; cursor: pointer; font-weight: 600; flex: 1; }
+    .btn-edit { background: #3b82f6; color: #fff; }
+    .btn-sold { background: var(--orange); color: #000; }
+    .btn-del { background: var(--red); color: #fff; }
+
+    /* Modal / Lightbox / Admin Panel */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-header h2 { color: var(--gold-light); font-size: 1.25rem; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn-gold {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      color: #0f1115;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .preview-img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-top: 8px;
+      background: #0f1115;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 40px;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .admin-trigger {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+    .admin-trigger:hover { color: var(--gold); border-color: var(--gold); }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+
+    .empty-state { text-align: center; grid-column: 1 / -1; padding: 50px 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">KROMA</div>
+    <div class="tagline">Articoli selezionati, occasioni e novità in pronta consegna</div>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cerca articolo, marca o parola chiave..." oninput="renderProducts()">
+      <select id="sortSelect" class="sort-select" onchange="renderProducts()">
+        <option value="newest">Più recenti</option>
+        <option value="price-asc">Prezzo: dal più basso</option>
+        <option value="price-desc">Prezzo: dal più alto</option>
+        <option value="available">Solo disponibili</option>
+      </select>
+    </div>
+
+    <div class="categories" id="categoryBar">
+      <button class="cat-btn active" onclick="setCategory('Tutti', this)">Tutti</button>
+      <button class="cat-btn" onclick="setCategory('Tech', this)">Tech</button>
+      <button class="cat-btn" onclick="setCategory('Casa', this)">Casa</button>
+      <button class="cat-btn" onclick="setCategory('Moda', this)">Moda</button>
+      <button class="cat-btn" onclick="setCategory('Collezionismo', this)">Collezionismo</button>
+      <button class="cat-btn" onclick="setCategory('Occasioni', this)">Occasioni</button>
+    </div>
+  </div>
+
+  <div class="grid" id="productGrid">
+    <div class="empty-state">Caricamento catalogo in corso...</div>
+  </div>
+
+  <footer>
+    <div>Kroma Store &bull; Contatto diretto su WhatsApp per info, foto extra e ritiro/spedizione</div>
+    <button class="admin-trigger" onclick="openAdminModal()">🔒 Gestione Negozio</button>
+  </footer>
+
+  <!-- Lightbox Immagine -->
+  <div class="modal" id="lightboxModal" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" style="max-width:95%; max-height:90vh; border-radius:12px; border:2px solid var(--gold);">
+  </div>
+
+  <!-- Pannello Admin -->
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="adminTitle">Gestione Catalogo Kroma</h2>
+        <button class="close-btn" onclick="closeAdminModal()">&times;</button>
+      </div>
+
+      <!-- Setup GitHub (visibile al primo accesso o su modifica impostazioni) -->
+      <div id="setupSection">
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+          Inserisci i dati del tuo repository GitHub e il numero WhatsApp. Verranno salvati solo su questo dispositivo.
+        </p>
+        <div class="form-group">
+          <label>Username GitHub (es. mariorossi)</label>
+          <input type="text" id="ghUser" placeholder="Il tuo username GitHub">
+        </div>
+        <div class="form-group">
+          <label>Nome Repository (es. kroma)</label>
+          <input type="text" id="ghRepo" placeholder="Nome del repository">
+        </div>
+        <div class="form-group">
+          <label>Token GitHub (ghp_...)</label>
+          <input type="password" id="ghToken" placeholder="Incolla il tuo Personal Access Token">
+        </div>
+        <div class="form-group">
+          <label>Numero WhatsApp (con prefisso 39, senza +)</label>
+          <input type="text" id="waNumber" placeholder="Es. 393331234567">
+        </div>
+        <button class="btn-gold" onclick="saveConfig()">Salva e Accedi al Pannello</button>
+      </div>
+
+      <!-- Form Aggiungi / Modifica Prodotto -->
+      <div id="editorSection" style="display:none;">
+        <input type="hidden" id="editId">
+        <div class="form-group">
+          <label>Foto Articolo (scatta o scegli dalla galleria)</label>
+          <input type="file" id="prodImage" accept="image/*" onchange="previewFile()">
+          <img id="imgPreview" class="preview-img">
+        </div>
+
+        <div class="form-group">
+          <label>Titolo Articolo *</label>
+          <input type="text" id="prodTitle" placeholder="Es. Cuffie Wireless Nuove Sigillate">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prezzo (€) *</label>
+            <input type="number" id="prodPrice" step="0.01" placeholder="Es. 25.00">
+          </div>
+          <div class="form-group">
+            <label>Prezzo Barrato (opzionale)</label>
+            <input type="number" id="prodOldPrice" step="0.01" placeholder="Es. 40.00">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="prodCat">
+              <option value="Tech">Tech</option>
+              <option value="Casa">Casa</option>
+              <option value="Moda">Moda</option>
+              <option value="Collezionismo">Collezionismo</option>
+              <option value="Occasioni">Occasioni</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Stato</label>
+            <select id="prodStatus">
+              <option value="disponibile">Disponibile</option>
+              <option value="offerta">In Offerta 🔥</option>
+              <option value="venduto">Venduto</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Descrizione / Condizioni / Consegna</label>
+          <textarea id="prodDesc" rows="3" placeholder="Condizioni pari al nuovo, completo di scatola. Ritiro a mano o spedizione rapida."></textarea>
+        </div>
+
+        <button class="btn-gold" id="publishBtn" onclick="saveProduct()">Pubblica sul Sito</button>
+        <button class="btn-sm" style="width:100%; margin-top:8px; background:#252a34; color:var(--muted);" onclick="resetForm()">Annulla / Nuovo Articolo</button>
+        <button class="btn-sm" style="width:100%; margin-top:8px; background:transparent; color:var(--gold); border:1px solid var(--border);" onclick="showSetup()">⚙️ Modifica Dati GitHub / WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    let products = [];
+    let currentCategory = 'Tutti';
+    let isAdmin = false;
+    let config = JSON.parse(localStorage.getItem('kroma_gh_config') || 'null');
+
+    // Auto-rileva username e repo se ospitato su github.io
+    function detectGitHubInfo() {
+      const host = window.location.hostname;
+      const path = window.location.pathname.split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const user = host.split('.')[0];
+        const repo = path[0] || `${user}.github.io`;
+        return { user, repo };
+      }
+      return { user: '', repo: '' };
+    }
+
+    // Carica catalogo da prodotti.json
+    async function loadCatalog() {
+      try {
+        const res = await fetch('prodotti.json?t=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          products = data.items || [];
+          if (data.whatsapp && (!config || !config.wa)) {
+            window.publicWa = data.whatsapp;
+          }
+        } else {
+          products = [];
+        }
+      } catch (e) {
+        products = [];
+      }
+      renderProducts();
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      const sort = document.getElementById('sortSelect').value;
+
+      let filtered = products.filter(p => {
+        const matchCat = currentCategory === 'Tutti' || p.category === currentCategory;
+        const matchSearch = !search ||
+          p.title.toLowerCase().includes(search) ||
+          (p.description && p.description.toLowerCase().includes(search)) ||
+          p.category.toLowerCase().includes(search);
+        const matchAvail = sort !== 'available' || p.status !== 'venduto';
+        return matchCat && matchSearch && matchAvail;
+      });
+
+      if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      else filtered.sort((a, b) => b.id - a.id);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Nessun articolo trovato in questa sezione.<br><small>Usa "Gestione Negozio" in basso per inserire il primo prodotto.</small></div>`;
+        return;
+      }
+
+      const waNum = (config && config.wa) ? config.wa : (window.publicWa || '');
+
+      grid.innerHTML = filtered.map(p => {
+        let badgeHtml = `<span class="badge badge-disp">Disponibile</span>`;
+        if (p.status === 'offerta') badgeHtml = `<span class="badge badge-offerta">Offerta 🔥</span>`;
+        if (p.status === 'venduto') badgeHtml = `<span class="badge badge-venduto">Venduto</span>`;
+
+        const oldPriceHtml = p.oldPrice ? `<span class="old-price">€${Number(p.oldPrice).toFixed(2)}</span>` : '';
+        const waMsg = encodeURIComponent(`Ciao! Ho visto su Kroma: "${p.title}" a €${Number(p.price).toFixed(2)}. È ancora disponibile?`);
+        const waLink = waNum ? `https://wa.me/${waNum}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
+
+        const adminControls = isAdmin ? `
+          <div class="admin-card-actions">
+            <button class="btn-sm btn-edit" onclick="editProduct(${p.id})">✏️ Modifica</button>
+            <button class="btn-sm btn-sold" onclick="toggleSold(${p.id})">${p.status === 'venduto' ? 'Rimetti Disp.' : 'Segna Venduto'}</button>
+            <button class="btn-sm btn-del" onclick="deleteProduct(${p.id})">🗑️</button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="card">
+            <div class="card-img-wrap" onclick="openLightbox('${p.image}')">
+              ${badgeHtml}
+              <img src="${p.image}" alt="${p.title}" loading="lazy">
+              <span class="cat-tag">${p.category}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${p.title}</div>
+              <div class="card-desc">${p.description || ''}</div>
+              <div class="price-row">
+                <span class="price">€${Number(p.price).toFixed(2)}</span>
+                ${oldPriceHtml}
+              </div>
+              <div class="btn-row">
+                ${p.status === 'venduto'
+                  ? `<span class="btn btn-disabled">Non più disponibile</span>`
+                  : `<a href="${waLink}" target="_blank" class="btn btn-wa">💬 Ordina su WhatsApp</a>`
+                }
+                <button class="btn btn-share" title="Copia link" onclick="shareProduct('${p.title.replace(/'/g, "\\'")}', ${p.price})">🔗</button>
+              </div>
+              ${adminControls}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function shareProduct(title, price) {
+      const text = `${title} - €${Number(price).toFixed(2)} su Kroma: ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: 'Kroma', text, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(text);
+        showToast('Link copiato negli appunti!');
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3200);
+    }
+
+    // --- GESTIONE ADMIN & GITHUB API ---
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.add('open');
+      if (config && config.token && config.user && config.repo) {
+        isAdmin = true;
+        renderProducts();
+        document.getElementById('setupSection').style.display = 'none';
+        document.getElementById('editorSection').style.display = 'block';
+      } else {
+        showSetup();
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.remove('open');
+    }
+
+    function showSetup() {
+      const detected = detectGitHubInfo();
+      document.getElementById('ghUser').value = (config && config.user) || detected.user;
+      document.getElementById('ghRepo').value = (config && config.repo) || detected.repo;
+      document.getElementById('ghToken').value = (config && config.token) || '';
+      document.getElementById('waNumber').value = (config && config.wa) || '';
+      document.getElementById('setupSection').style.display = 'block';
+      document.getElementById('editorSection').style.display = 'none';
+    }
+
+    function saveConfig() {
+      const user = document.getElementById('ghUser').value.trim();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      const wa = document.getElementById('waNumber').value.replace(/\D/g, '');
+
+      if (!user || !repo || !token) {
+        alert('Inserisci Username, Repository e Token GitHub.');
+        return;
+      }
+
+      config = { user, repo, token, wa };
+      localStorage.setItem('kroma_gh_config', JSON.stringify(config));
+      isAdmin = true;
+      renderProducts();
+      document.getElementById('setupSection').style.display = 'none';
+      document.getElementById('editorSection').style.display = 'block';
+      showToast('Configurazione salvata!');
+    }
+
+    // Compressione immagine automatica prima dell'upload
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 900;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            resolve(dataUrl.split(',')[1]); // Solo base64
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function previewFile() {
+      const file = document.getElementById('prodImage').files[0];
+      const preview = document.getElementById('imgPreview');
+      if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+      }
+    }
+
+    async function githubPutFile(path, base64Content, message) {
+      const apiUrl = `https://api.github.com/repos/${config.user}/${config.repo}/contents/${path}`;
+      let sha = null;
+
+      // Controlla se il file esiste già per ottenere lo SHA
+      const check = await fetch(apiUrl, {
+        headers: { 'Authorization': `token ${config.token}` }
+      });
+      if (check.ok) {
+        const existing = await check.json();
+        sha = existing.sha;
+      }
+
+      const body = { message, content: base64Content };
+      if (sha) body.sha = sha;
+
+      const res = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `token ${config.token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || 'Errore salvataggio su GitHub');
+      }
+      return await res.json();
+    }
+
+    async function syncCatalogToGitHub(commitMsg) {
+      const payload = {
+        whatsapp: config.wa || '',
+        updatedAt: new Date().toISOString(),
+        items: products
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const base64Json = btoa(unescape(encodeURIComponent(jsonStr)));
+      await githubPutFile('prodotti.json', base64Json, commitMsg);
+    }
+
+    async function saveProduct() {
+      const btn = document.getElementById('publishBtn');
+      const editId = document.getElementById('editId').value;
+      const title = document.getElementById('prodTitle').value.trim();
+      const price = parseFloat(document.getElementById('prodPrice').value);
+      const oldPrice = parseFloat(document.getElementById('prodOldPrice').value) || null;
+      const category = document.getElementById('prodCat').value;
+      const status = document.getElementById('prodStatus').value;
+      const description = document.getElementById('prodDesc').value.trim();
+      const fileInput = document.getElementById('prodImage');
+
+      if (!title || isNaN(price)) {
+        alert('Inserisci almeno titolo e prezzo.');
+        return;
+      }
+
+      if (!editId && !fileInput.files[0]) {
+        alert('Seleziona una foto per il nuovo articolo.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Caricamento su GitHub in corso...';
+
+      try {
+        let imagePath = '';
+        if (fileInput.files[0]) {
+          const base64Img = await compressImage(fileInput.files[0]);
+          const fileName = `img/kroma_${Date.now()}.jpg`;
+          await githubPutFile(fileName, base64Img, `Aggiunta foto ${title}`);
+          imagePath = fileName;
+        }
+
+        if (editId) {
+          const idx = products.findIndex(p => p.id == editId);
+          if (idx > -1) {
+            products[idx] = {
+              ...products[idx],
+              title, price, oldPrice, category, status, description,
+              image: imagePath || products[idx].image
+            };
+          }
+        } else {
+          products.unshift({
+            id: Date.now(),
+            title, price, oldPrice, category, status, description,
+            image: imagePath
+          });
+        }
+
+        await syncCatalogToGitHub(`Aggiornamento catalogo: ${title}`);
+        renderProducts();
+        resetForm();
+        closeAdminModal();
+        showToast('Pubblicato! Online tra ~30 secondi.');
+      } catch (err) {
+        alert('Errore: ' + err.message + '\nControlla Token e nome Repository.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Pubblica sul Sito';
+      }
+    }
+
+    function editProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      openAdminModal();
+      document.getElementById('adminTitle').textContent = 'Modifica Articolo';
+      document.getElementById('editId').value = p.id;
+      document.getElementById('prodTitle').value = p.title;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodOldPrice').value = p.oldPrice || '';
+      document.getElementById('prodCat').value = p.category;
+      document.getElementById('prodStatus').value = p.status;
+      document.getElementById('prodDesc').value = p.description || '';
+      const prev = document.getElementById('imgPreview');
+      prev.src = p.image;
+      prev.style.display = 'block';
+    }
+
+    async function toggleSold(id) {
+      const idx = products.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      products[idx].status = products[idx].status === 'venduto' ? 'disponibile' : 'venduto';
+      renderProducts();
+      showToast('Aggiornamento stato...');
+      try {
+        await syncCatalogToGitHub(`Cambio stato: ${products[idx].title}`);
+        showToast('Stato aggiornato su GitHub!');
+      } catch (e) {
+        alert('Errore aggiornamento: ' + e.message);
+      }
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm('Vuoi eliminare definitivamente questo articolo dal sito?')) return;
+      products = products.filter(p => p.id !== id);
+      renderProducts();
+      showToast('Eliminazione in corso...');
+      try {
+        await syncCatalogToGitHub('Rimozione articolo dal catalogo');
+        showToast('Articolo rimosso!');
+      } catch (e) {
+        alert('Errore eliminazione: ' + e.message);
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('adminTitle').textContent = 'Gestione Catalogo Kroma';
+      document.getElementById('editId').value = '';
+      document.getElementById('prodTitle').value = '';
+      document.getElementById('prodPrice').value = '';
+      document.getElementById('prodOldPrice').value = '';
+      document.getElementById('prodDesc').value = '';
+      document.getElementById('prodImage').value = '';
+      document.getElementById('imgPreview').style.display = 'none';
+    }
+
+    loadCatalog();
+  </script>
+</body>
+</html>
