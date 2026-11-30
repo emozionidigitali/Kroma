@@ -3,307 +3,554 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kroma | Selezioni & Occasioni</title>
+  <title>KROMA | Selezioni, Foto & Occasioni</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --card-hover: #1f232c;
-      --gold: #d4af37;
-      --gold-light: #f3d46b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --green: #22c55e;
-      --red: #ef4444;
-      --orange: #f59e0b;
-      --border: rgba(212, 175, 55, 0.22);
+      --bg: #ffffff;
+      --surface: #f8faf9;
+      --card: #ffffff;
+      --ink: #14181f;
+      --muted: #64748b;
+      --gold: #c59b27;
+      --gold-bright: #e5be4d;
+      --sage: #2e6f5e;
+      --sage-light: #e6f2ee;
+      --wa: #1ebe5d;
+      --wa-dark: #149646;
+      --border: #e2e8e5;
+      --shadow-sm: 0 4px 14px rgba(20, 24, 31, 0.06);
+      --shadow-md: 0 12px 28px rgba(20, 24, 31, 0.11);
+      --shadow-gold: 0 8px 20px rgba(197, 155, 39, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
 
-    /* Header */
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 80px;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(197, 155, 39, 0.09) 0%, transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(46, 111, 94, 0.08) 0%, transparent 35%);
+    }
+
+    /* Header luminoso */
     header {
-      background: linear-gradient(180deg, rgba(212,175,55,0.12) 0%, rgba(15,17,21,0.98) 100%);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 24px 16px 20px;
+      padding: 20px 16px 18px;
       text-align: center;
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(10px);
+      z-index: 40;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
     }
+
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sparkle {
+      color: var(--gold);
+      font-size: 1.2rem;
+      animation: pulseSparkle 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseSparkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.22) rotate(12deg); opacity: 1; }
+    }
+
     .brand {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, var(--sage) 0%, var(--gold) 65%, #9e7610 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-transform: uppercase;
     }
-    .tagline { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
 
-    /* Controlli & Ricerca */
-    .controls { max-width: 1100px; margin: 20px auto 0; padding: 0 16px; }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tagline {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* Banner azione rapida inserimento foto/prodotti */
+    .quick-upload-bar {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .upload-cta-card {
+      background: linear-gradient(120deg, var(--sage-light) 0%, #fff9e6 100%);
+      border: 1.5px dashed var(--gold);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .upload-cta-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .upload-cta-text span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Pulsanti coinvolgenti */
+    .btn-pop {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #14181f;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-gold), inset 0 1px 0 rgba(255,255,255,0.6);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-pop:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(197, 155, 39, 0.36);
+      filter: brightness(1.03);
+    }
+
+    .btn-pop:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    /* Ricerca e Categorie */
+    .controls {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
     input[type="text"], input[type="number"], input[type="password"], select, textarea {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      padding: 12px 15px;
+      border-radius: 13px;
       font-size: 0.95rem;
       width: 100%;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+    input:focus, select:focus, textarea:focus {
+      background: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.14);
+    }
+
     .search-input { flex: 1; min-width: 220px; }
-    .sort-select { width: auto; min-width: 170px; cursor: pointer; }
+    .sort-select { width: auto; min-width: 180px; cursor: pointer; font-weight: 600; }
 
     .categories {
       display: flex;
-      gap: 8px;
+      gap: 9px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding: 4px 2px 8px;
       scrollbar-width: none;
     }
     .categories::-webkit-scrollbar { display: none; }
+
     .cat-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 99px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
       font-size: 0.88rem;
-      font-weight: 600;
-      transition: 0.2s;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: all 0.2s ease;
     }
-    .cat-btn.active, .cat-btn:hover {
-      background: var(--gold);
-      color: #0f1115;
+
+    .cat-btn:hover {
       border-color: var(--gold);
+      transform: translateY(-2px);
+      color: var(--sage);
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--sage) 0%, #215245 100%);
+      color: #ffffff;
+      border-color: var(--sage);
+      box-shadow: 0 6px 16px rgba(46, 111, 94, 0.25);
     }
 
     /* Griglia Prodotti */
     .grid {
-      max-width: 1100px;
-      margin: 22px auto;
+      max-width: 1120px;
+      margin: 20px auto;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
-      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(197, 155, 39, 0.55);
+    }
+
     .card-img-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #12141a;
+      background: var(--surface);
       overflow: hidden;
       cursor: pointer;
     }
+
     .card-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s;
+      transition: transform 0.35s ease;
     }
-    .card:hover .card-img-wrap img { transform: scale(1.04); }
+
+    .card:hover .card-img-wrap img { transform: scale(1.05); }
 
     .badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      top: 12px;
+      left: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
     }
-    .badge-disp { background: rgba(34, 197, 94, 0.9); color: #fff; }
-    .badge-offerta { background: linear-gradient(90deg, var(--gold), var(--orange)); color: #000; }
-    .badge-venduto { background: rgba(239, 68, 68, 0.92); color: #fff; }
+
+    .badge-disp { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .badge-offerta { background: linear-gradient(135deg, #fde047, #f59e0b); color: #1c1917; }
+    .badge-venduto { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
 
     .cat-tag {
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(15, 17, 21, 0.85);
-      color: var(--gold-light);
-      padding: 3px 9px;
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--sage);
+      padding: 4px 11px;
+      border-radius: 999px;
       font-size: 0.75rem;
+      font-weight: 700;
       border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
-    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-    .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
-    .card-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; flex: 1; white-space: pre-line; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+    .card-desc { font-size: 0.89rem; color: var(--muted); margin-bottom: 14px; flex: 1; white-space: pre-line; }
 
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
-    .price { font-size: 1.35rem; font-weight: 800; color: var(--gold-light); }
-    .old-price { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; }
+    .price-row { display: flex; align-items: baseline; gap: 9px; margin-bottom: 14px; }
+    .price { font-size: 1.42rem; font-weight: 900; color: var(--sage); }
+    .old-price { font-size: 0.92rem; color: #94a3b8; text-decoration: line-through; }
 
     .btn-row { display: flex; gap: 8px; }
-    .btn {
+
+    .btn-wa-big {
       flex: 1;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 700;
+      background: linear-gradient(135deg, #25d366 0%, var(--wa) 100%);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-weight: 800;
       font-size: 0.9rem;
-      cursor: pointer;
-      text-align: center;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: 0.2s;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(30, 190, 93, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .btn-wa { background: #25D366; color: #072412; }
-    .btn-wa:hover { background: #20bd5a; }
-    .btn-disabled { background: #2a2e39; color: #64748b; pointer-events: none; }
-    .btn-share { background: #252a34; color: var(--text); flex: 0 0 42px; border: 1px solid var(--border); }
-    .btn-share:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* Admin Controls su Card */
+    .btn-wa-big:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(30, 190, 93, 0.38);
+      background: linear-gradient(135deg, var(--wa) 0%, var(--wa-dark) 100%);
+    }
+
+    .btn-disabled {
+      flex: 1;
+      background: #f1f5f9;
+      color: #94a3b8;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-share {
+      width: 44px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-share:hover {
+      border-color: var(--gold);
+      background: #fff9e6;
+      transform: translateY(-2px);
+    }
+
     .admin-card-actions {
       display: flex;
       gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed var(--border);
     }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 7px; border: none; cursor: pointer; font-weight: 600; flex: 1; }
-    .btn-edit { background: #3b82f6; color: #fff; }
-    .btn-sold { background: var(--orange); color: #000; }
-    .btn-del { background: var(--red); color: #fff; }
 
-    /* Modal / Lightbox / Admin Panel */
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      flex: 1;
+      transition: transform 0.15s;
+    }
+    .btn-sm:hover { transform: translateY(-1px); }
+    .btn-edit { background: #e0f2fe; color: #0369a1; }
+    .btn-sold { background: #fef3c7; color: #b45309; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+
+    /* Box Caricamento Foto Dedicato nell'Editor */
+    .photo-dropzone {
+      background: var(--surface);
+      border: 2px dashed var(--sage);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .photo-dropzone:hover {
+      background: var(--sage-light);
+      border-color: var(--gold);
+    }
+
+    .photo-pick-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn-photo-pick {
+      background: #ffffff;
+      border: 1.5px solid var(--sage);
+      color: var(--sage);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-photo-pick:hover {
+      background: var(--sage);
+      color: #ffffff;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: none;
+      padding: 6px;
+    }
+
+    /* Modali */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px);
       z-index: 100;
       align-items: center;
       justify-content: center;
       padding: 16px;
       overflow-y: auto;
     }
+
     .modal.open { display: flex; }
+
     .modal-box {
-      background: var(--card);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
+      background: #ffffff;
+      border: 1.5px solid rgba(197, 155, 39, 0.45);
+      border-radius: 22px;
       width: 100%;
-      max-width: 520px;
-      padding: 22px;
+      max-width: 530px;
+      padding: 24px;
       max-height: 92vh;
       overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
     }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .modal-header h2 { color: var(--gold-light); font-size: 1.25rem; }
-    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
 
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 { color: var(--sage); font-size: 1.25rem; font-weight: 800; }
+    .close-btn { background: var(--surface); border: none; color: var(--ink); width: 34px; height: 34px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; }
+    .close-btn:hover { background: #fee2e2; color: #b91c1c; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .btn-gold {
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      color: #0f1115;
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .preview-img {
-      width: 100%;
-      max-height: 180px;
-      object-fit: contain;
-      border-radius: 8px;
-      margin-top: 8px;
-      background: #0f1115;
-      display: none;
-    }
-
-    /* Footer */
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 40px;
-      padding: 20px;
+      font-size: 0.85rem;
+      margin-top: 44px;
+      padding: 24px 16px;
       border-top: 1px solid var(--border);
+      background: var(--surface);
     }
+
     .admin-trigger {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 12px;
-      border-radius: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 12px;
       cursor: pointer;
-      margin-top: 10px;
-      font-size: 0.8rem;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.2s;
     }
-    .admin-trigger:hover { color: var(--gold); border-color: var(--gold); }
+    .admin-trigger:hover { border-color: var(--gold); color: var(--sage); transform: translateY(-1px); }
 
     #toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--gold);
-      color: #000;
-      padding: 10px 20px;
-      border-radius: 99px;
+      background: linear-gradient(135deg, var(--sage) 0%, #1d4d40 100%);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 999px;
       font-weight: 700;
       font-size: 0.9rem;
       z-index: 200;
       display: none;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 25px rgba(20, 24, 31, 0.25);
     }
 
-    .empty-state { text-align: center; grid-column: 1 / -1; padding: 50px 20px; color: var(--muted); }
+    .empty-state {
+      text-align: center;
+      grid-column: 1 / -1;
+      padding: 54px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1.5px dashed var(--border);
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="brand">KROMA</div>
-    <div class="tagline">Articoli selezionati, occasioni e novità in pronta consegna</div>
+    <div class="brand-wrap">
+      <span class="sparkle">✦</span>
+      <div class="brand">KROMA</div>
+      <span class="sparkle">✦</span>
+    </div>
+    <div class="tagline">Articoli selezionati, foto reali e occasioni in pronta consegna</div>
   </header>
+
+  <!-- Sezione rapida per inserire foto e articoli -->
+  <div class="quick-upload-bar">
+    <div class="upload-cta-card">
+      <div class="upload-cta-text">
+        <strong>📸 Hai un nuovo articolo da mettere in vendita?</strong>
+        <span>Carica la foto dal telefono o dal PC, imposta il prezzo e pubblicalo subito su Kroma.</span>
+      </div>
+      <button class="btn-pop" onclick="openAdminModal(true)">＋ Inserisci Foto & Articolo</button>
+    </div>
+  </div>
 
   <div class="controls">
     <div class="search-row">
       <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cerca articolo, marca o parola chiave..." oninput="renderProducts()">
       <select id="sortSelect" class="sort-select" onchange="renderProducts()">
-        <option value="newest">Più recenti</option>
-        <option value="price-asc">Prezzo: dal più basso</option>
-        <option value="price-desc">Prezzo: dal più alto</option>
-        <option value="available">Solo disponibili</option>
+        <option value="newest">✨ Più recenti</option>
+        <option value="price-asc">💶 Prezzo: dal più basso</option>
+        <option value="price-desc">💎 Prezzo: dal più alto</option>
+        <option value="available">✅ Solo disponibili</option>
       </select>
     </div>
 
@@ -318,63 +565,74 @@
   </div>
 
   <div class="grid" id="productGrid">
-    <div class="empty-state">Caricamento catalogo in corso...</div>
+    <div class="empty-state">Caricamento vetrina Kroma in corso...</div>
   </div>
 
   <footer>
-    <div>Kroma Store &bull; Contatto diretto su WhatsApp per info, foto extra e ritiro/spedizione</div>
-    <button class="admin-trigger" onclick="openAdminModal()">🔒 Gestione Negozio</button>
+    <div><strong>KROMA</strong> &bull; Contatto diretto su WhatsApp per info, foto extra, ritiro o spedizione</div>
+    <button class="admin-trigger" onclick="openAdminModal(false)">⚙️ Impostazioni & Gestione Negozio</button>
   </footer>
 
-  <!-- Lightbox Immagine -->
+  <!-- Lightbox Foto -->
   <div class="modal" id="lightboxModal" onclick="this.classList.remove('open')">
-    <img id="lightboxImg" src="" style="max-width:95%; max-height:90vh; border-radius:12px; border:2px solid var(--gold);">
+    <img id="lightboxImg" src="" style="max-width:95%; max-height:90vh; border-radius:16px; border:3px solid var(--gold-bright); box-shadow: 0 20px 50px rgba(0,0,0,0.4);">
   </div>
 
-  <!-- Pannello Admin -->
+  <!-- Modale Inserimento Foto & Gestione -->
   <div class="modal" id="adminModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="adminTitle">Gestione Catalogo Kroma</h2>
+        <h2 id="adminTitle">📸 Inserisci Foto & Articolo</h2>
         <button class="close-btn" onclick="closeAdminModal()">&times;</button>
       </div>
 
-      <!-- Setup GitHub (visibile al primo accesso o su modifica impostazioni) -->
+      <!-- Configurazione GitHub + WhatsApp -->
       <div id="setupSection">
-        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
-          Inserisci i dati del tuo repository GitHub e il numero WhatsApp. Verranno salvati solo su questo dispositivo.
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          Collega il tuo repository GitHub e il numero WhatsApp (resta salvato sul tuo dispositivo).
         </p>
         <div class="form-group">
-          <label>Username GitHub (es. mariorossi)</label>
-          <input type="text" id="ghUser" placeholder="Il tuo username GitHub">
+          <label>Username GitHub</label>
+          <input type="text" id="ghUser" placeholder="Es. emozionidigitali">
         </div>
         <div class="form-group">
-          <label>Nome Repository (es. kroma)</label>
-          <input type="text" id="ghRepo" placeholder="Nome del repository">
+          <label>Nome Repository</label>
+          <input type="text" id="ghRepo" placeholder="Es. kroma">
         </div>
         <div class="form-group">
-          <label>Token GitHub (ghp_...)</label>
-          <input type="password" id="ghToken" placeholder="Incolla il tuo Personal Access Token">
+          <label>Personal Access Token (ghp_...)</label>
+          <input type="password" id="ghToken" placeholder="Incolla il tuo token GitHub">
         </div>
         <div class="form-group">
           <label>Numero WhatsApp (con prefisso 39, senza +)</label>
           <input type="text" id="waNumber" placeholder="Es. 393331234567">
         </div>
-        <button class="btn-gold" onclick="saveConfig()">Salva e Accedi al Pannello</button>
+        <button class="btn-pop" style="width:100%;" onclick="saveConfig()">🚀 Salva e Vai al Caricamento Foto</button>
       </div>
 
-      <!-- Form Aggiungi / Modifica Prodotto -->
+      <!-- Editor Articolo + Caricamento Foto -->
       <div id="editorSection" style="display:none;">
         <input type="hidden" id="editId">
+
         <div class="form-group">
-          <label>Foto Articolo (scatta o scegli dalla galleria)</label>
-          <input type="file" id="prodImage" accept="image/*" onchange="previewFile()">
-          <img id="imgPreview" class="preview-img">
+          <label>Foto del Prodotto (Scatta ora o scegli dalla galleria)</label>
+          <div class="photo-dropzone">
+            <div style="font-size:0.88rem; color:var(--muted);">
+              Seleziona una foto: verrà ottimizzata in automatico per caricarsi veloce sul sito
+            </div>
+            <div class="photo-pick-btns">
+              <button type="button" class="btn-photo-pick" onclick="document.getElementById('prodImageGallery').click()">🖼️ Scegli da Galleria / File</button>
+              <button type="button" class="btn-photo-pick" onclick="document.getElementById('prodImageCamera').click()">📷 Scatta Foto</button>
+            </div>
+            <input type="file" id="prodImageGallery" accept="image/*" style="display:none;" onchange="handleFileSelect(this)">
+            <input type="file" id="prodImageCamera" accept="image/*" capture="environment" style="display:none;" onchange="handleFileSelect(this)">
+            <img id="imgPreview" class="preview-img">
+          </div>
         </div>
 
         <div class="form-group">
           <label>Titolo Articolo *</label>
-          <input type="text" id="prodTitle" placeholder="Es. Cuffie Wireless Nuove Sigillate">
+          <input type="text" id="prodTitle" placeholder="Es. Cuffie Bluetooth Nuove con Scatola">
         </div>
 
         <div class="form-row">
@@ -383,8 +641,8 @@
             <input type="number" id="prodPrice" step="0.01" placeholder="Es. 25.00">
           </div>
           <div class="form-group">
-            <label>Prezzo Barrato (opzionale)</label>
-            <input type="number" id="prodOldPrice" step="0.01" placeholder="Es. 40.00">
+            <label>Prezzo Originale Barrato</label>
+            <input type="number" id="prodOldPrice" step="0.01" placeholder="Es. 39.00">
           </div>
         </div>
 
@@ -411,12 +669,12 @@
 
         <div class="form-group">
           <label>Descrizione / Condizioni / Consegna</label>
-          <textarea id="prodDesc" rows="3" placeholder="Condizioni pari al nuovo, completo di scatola. Ritiro a mano o spedizione rapida."></textarea>
+          <textarea id="prodDesc" rows="3" placeholder="Condizioni, accessori inclusi, ritiro a mano o spedizione..."></textarea>
         </div>
 
-        <button class="btn-gold" id="publishBtn" onclick="saveProduct()">Pubblica sul Sito</button>
-        <button class="btn-sm" style="width:100%; margin-top:8px; background:#252a34; color:var(--muted);" onclick="resetForm()">Annulla / Nuovo Articolo</button>
-        <button class="btn-sm" style="width:100%; margin-top:8px; background:transparent; color:var(--gold); border:1px solid var(--border);" onclick="showSetup()">⚙️ Modifica Dati GitHub / WhatsApp</button>
+        <button class="btn-pop" id="publishBtn" style="width:100%;" onclick="saveProduct()">✨ Pubblica Subito su Kroma</button>
+        <button class="btn-sm" style="width:100%; margin-top:9px; background:#f1f5f9; color:#334155;" onclick="resetForm()">Svuota Campi / Nuovo Articolo</button>
+        <button class="btn-sm" style="width:100%; margin-top:7px; background:transparent; color:var(--sage); border:1px solid var(--border);" onclick="showSetup()">⚙️ Modifica Dati GitHub / WhatsApp</button>
       </div>
     </div>
   </div>
@@ -427,9 +685,9 @@
     let products = [];
     let currentCategory = 'Tutti';
     let isAdmin = false;
+    let selectedPhotoFile = null;
     let config = JSON.parse(localStorage.getItem('kroma_gh_config') || 'null');
 
-    // Auto-rileva username e repo se ospitato su github.io
     function detectGitHubInfo() {
       const host = window.location.hostname;
       const path = window.location.pathname.split('/').filter(Boolean);
@@ -441,7 +699,6 @@
       return { user: '', repo: '' };
     }
 
-    // Carica catalogo da prodotti.json
     async function loadCatalog() {
       try {
         const res = await fetch('prodotti.json?t=' + Date.now());
@@ -487,7 +744,12 @@
       else filtered.sort((a, b) => b.id - a.id);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Nessun articolo trovato in questa sezione.<br><small>Usa "Gestione Negozio" in basso per inserire il primo prodotto.</small></div>`;
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:1.1rem; font-weight:700; color:var(--ink); margin-bottom:6px;">Nessun articolo in questa sezione</div>
+            <div style="margin-bottom:14px;">Clicca su "Inserisci Foto & Articolo" in alto per caricare la tua prima proposta.</div>
+            <button class="btn-pop" onclick="openAdminModal(true)">📸 Aggiungi Foto Ora</button>
+          </div>`;
         return;
       }
 
@@ -505,7 +767,7 @@
         const adminControls = isAdmin ? `
           <div class="admin-card-actions">
             <button class="btn-sm btn-edit" onclick="editProduct(${p.id})">✏️ Modifica</button>
-            <button class="btn-sm btn-sold" onclick="toggleSold(${p.id})">${p.status === 'venduto' ? 'Rimetti Disp.' : 'Segna Venduto'}</button>
+            <button class="btn-sm btn-sold" onclick="toggleSold(${p.id})">${p.status === 'venduto' ? 'Disponibile' : 'Venduto'}</button>
             <button class="btn-sm btn-del" onclick="deleteProduct(${p.id})">🗑️</button>
           </div>
         ` : '';
@@ -526,10 +788,10 @@
               </div>
               <div class="btn-row">
                 ${p.status === 'venduto'
-                  ? `<span class="btn btn-disabled">Non più disponibile</span>`
-                  : `<a href="${waLink}" target="_blank" class="btn btn-wa">💬 Ordina su WhatsApp</a>`
+                  ? `<span class="btn-disabled">Venduto</span>`
+                  : `<a href="${waLink}" target="_blank" class="btn-wa-big">💬 Prenota su WhatsApp</a>`
                 }
-                <button class="btn btn-share" title="Copia link" onclick="shareProduct('${p.title.replace(/'/g, "\\'")}', ${p.price})">🔗</button>
+                <button class="btn-share" title="Condividi articolo" onclick="shareProduct('${p.title.replace(/'/g, "\\'")}', ${p.price})">🔗</button>
               </div>
               ${adminControls}
             </div>
@@ -544,9 +806,9 @@
     }
 
     function shareProduct(title, price) {
-      const text = `${title} - €${Number(price).toFixed(2)} su Kroma: ${window.location.href}`;
+      const text = `${title} - €${Number(price).toFixed(2)} su KROMA: ${window.location.href}`;
       if (navigator.share) {
-        navigator.share({ title: 'Kroma', text, url: window.location.href });
+        navigator.share({ title: 'KROMA', text, url: window.location.href });
       } else {
         navigator.clipboard.writeText(text);
         showToast('Link copiato negli appunti!');
@@ -560,8 +822,8 @@
       setTimeout(() => t.style.display = 'none', 3200);
     }
 
-    // --- GESTIONE ADMIN & GITHUB API ---
-    function openAdminModal() {
+    function openAdminModal(forceNew = false) {
+      if (forceNew) resetForm();
       document.getElementById('adminModal').classList.add('open');
       if (config && config.token && config.user && config.repo) {
         isAdmin = true;
@@ -604,10 +866,18 @@
       renderProducts();
       document.getElementById('setupSection').style.display = 'none';
       document.getElementById('editorSection').style.display = 'block';
-      showToast('Configurazione salvata!');
+      showToast('Perfetto! Ora puoi inserire le foto.');
     }
 
-    // Compressione immagine automatica prima dell'upload
+    function handleFileSelect(input) {
+      const file = input.files[0];
+      if (!file) return;
+      selectedPhotoFile = file;
+      const preview = document.getElementById('imgPreview');
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+    }
+
     function compressImage(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -615,7 +885,7 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxDim = 900;
+            const maxDim = 950;
             let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
@@ -625,8 +895,8 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-            resolve(dataUrl.split(',')[1]); // Solo base64
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+            resolve(dataUrl.split(',')[1]);
           };
           img.src = e.target.result;
         };
@@ -634,20 +904,10 @@
       });
     }
 
-    function previewFile() {
-      const file = document.getElementById('prodImage').files[0];
-      const preview = document.getElementById('imgPreview');
-      if (file) {
-        preview.src = URL.createObjectURL(file);
-        preview.style.display = 'block';
-      }
-    }
-
     async function githubPutFile(path, base64Content, message) {
       const apiUrl = `https://api.github.com/repos/${config.user}/${config.repo}/contents/${path}`;
       let sha = null;
 
-      // Controlla se il file esiste già per ottenere lo SHA
       const check = await fetch(apiUrl, {
         headers: { 'Authorization': `token ${config.token}` }
       });
@@ -695,27 +955,26 @@
       const category = document.getElementById('prodCat').value;
       const status = document.getElementById('prodStatus').value;
       const description = document.getElementById('prodDesc').value.trim();
-      const fileInput = document.getElementById('prodImage');
 
       if (!title || isNaN(price)) {
         alert('Inserisci almeno titolo e prezzo.');
         return;
       }
 
-      if (!editId && !fileInput.files[0]) {
-        alert('Seleziona una foto per il nuovo articolo.');
+      if (!editId && !selectedPhotoFile) {
+        alert('Carica una foto del prodotto dalla galleria o scattala ora.');
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = 'Caricamento su GitHub in corso...';
+      btn.textContent = 'Caricamento foto e salvataggio...';
 
       try {
         let imagePath = '';
-        if (fileInput.files[0]) {
-          const base64Img = await compressImage(fileInput.files[0]);
+        if (selectedPhotoFile) {
+          const base64Img = await compressImage(selectedPhotoFile);
           const fileName = `img/kroma_${Date.now()}.jpg`;
-          await githubPutFile(fileName, base64Img, `Aggiunta foto ${title}`);
+          await githubPutFile(fileName, base64Img, `Foto articolo ${title}`);
           imagePath = fileName;
         }
 
@@ -740,20 +999,21 @@
         renderProducts();
         resetForm();
         closeAdminModal();
-        showToast('Pubblicato! Online tra ~30 secondi.');
+        showToast('Articolo caricato! Sarà visibile online tra pochi secondi.');
       } catch (err) {
-        alert('Errore: ' + err.message + '\nControlla Token e nome Repository.');
+        alert('Errore: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Pubblica sul Sito';
+        btn.textContent = '✨ Pubblica Subito su Kroma';
       }
     }
 
     function editProduct(id) {
       const p = products.find(item => item.id === id);
       if (!p) return;
-      openAdminModal();
-      document.getElementById('adminTitle').textContent = 'Modifica Articolo';
+      selectedPhotoFile = null;
+      openAdminModal(false);
+      document.getElementById('adminTitle').textContent = '✏️ Modifica Articolo & Foto';
       document.getElementById('editId').value = p.id;
       document.getElementById('prodTitle').value = p.title;
       document.getElementById('prodPrice').value = p.price;
@@ -774,33 +1034,35 @@
       showToast('Aggiornamento stato...');
       try {
         await syncCatalogToGitHub(`Cambio stato: ${products[idx].title}`);
-        showToast('Stato aggiornato su GitHub!');
+        showToast('Stato aggiornato!');
       } catch (e) {
-        alert('Errore aggiornamento: ' + e.message);
+        alert('Errore: ' + e.message);
       }
     }
 
     async function deleteProduct(id) {
-      if (!confirm('Vuoi eliminare definitivamente questo articolo dal sito?')) return;
+      if (!confirm('Vuoi eliminare definitivamente questo articolo?')) return;
       products = products.filter(p => p.id !== id);
       renderProducts();
       showToast('Eliminazione in corso...');
       try {
-        await syncCatalogToGitHub('Rimozione articolo dal catalogo');
-        showToast('Articolo rimosso!');
+        await syncCatalogToGitHub('Eliminazione articolo');
+        showToast('Articolo eliminato!');
       } catch (e) {
-        alert('Errore eliminazione: ' + e.message);
+        alert('Errore: ' + e.message);
       }
     }
 
     function resetForm() {
-      document.getElementById('adminTitle').textContent = 'Gestione Catalogo Kroma';
+      selectedPhotoFile = null;
+      document.getElementById('adminTitle').textContent = '📸 Inserisci Foto & Articolo';
       document.getElementById('editId').value = '';
       document.getElementById('prodTitle').value = '';
       document.getElementById('prodPrice').value = '';
       document.getElementById('prodOldPrice').value = '';
       document.getElementById('prodDesc').value = '';
-      document.getElementById('prodImage').value = '';
+      document.getElementById('prodImageGallery').value = '';
+      document.getElementById('prodImageCamera').value = '';
       document.getElementById('imgPreview').style.display = 'none';
     }
 
